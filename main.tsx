@@ -76,7 +76,7 @@ function PayoffNotification({onOpen}:{onOpen:()=>void}){
    pressed:()=>setPhase('opening'),
    opening:onOpen
   }
-  const delay={waiting:2000,moving:620,hover:280,pressed:260,opening:reduced?0:340}
+  const delay={waiting:2000,moving:960,hover:280,pressed:260,opening:reduced?0:340}
   const timer=window.setTimeout(next[phase],delay[phase])
   return ()=>window.clearTimeout(timer)
  },[phase,onOpen])

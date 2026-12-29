@@ -119,26 +119,29 @@ input[type=range]::-moz-range-thumb{background:white;border:6px solid var(--viol
  text-align:left;font-weight:400;box-shadow:0 18px 55px #14104f38;
  animation:arrive .75s .18s cubic-bezier(.19,1.18,.35,1) backwards;
 }
-.notification{position:relative;transition:background .18s,box-shadow .18s,transform .14s}
+.notification{position:relative;transition:background .18s,border-color .18s,box-shadow .18s,transform .18s}
 .notification:hover,.hover .notification,.pressed .notification{
- background:#fafaff;box-shadow:0 22px 65px #14104f55,0 0 0 3px #ffffff60;transform:scale(1.018)
+ background:#d9f3ff;border-color:#a3e1ff;box-shadow:0 22px 65px #14104f55,0 0 0 3px #8bdeff80;transform:scale(1.018)
 }
-.pressed .notification{transform:scale(.955);background:#dfdffc}
+.pressed .notification{
+ transform:scale(.955);background:#bebaff;border-color:#9084ff;
+ box-shadow:0 12px 36px #14104f55,0 0 0 4px #a29aff99;transition-duration:.11s
+}
 .demo-pointer{
  position:absolute;left:74%;top:71%;width:clamp(26px,3.2vw,38px);
  pointer-events:none;filter:drop-shadow(0 2px 3px #100a3555);transform-origin:0 0
 }
 .demo-pointer svg{display:block;width:100%}
-.moving .demo-pointer{animation:point .62s cubic-bezier(.2,.72,.22,1) both}
+.moving .demo-pointer{animation:point .96s cubic-bezier(.38,0,.24,1) both}
 .pressed .demo-pointer{animation:tap .25s ease-out}
 .pressed .demo-pointer::before{
  content:"";position:absolute;left:5%;top:5%;width:66px;height:66px;
  border:3px solid #5349ff;border-radius:50%;animation:ripple .26s ease-out forwards
 }
 @keyframes point{
- from{transform:translate(65vw,13vh) rotate(12deg)}
- 65%{transform:translate(3vw,-1vh) rotate(-4deg)}
- to{transform:none}
+ /* Start just outside the right edge, accounting for the tip at 74% of the card. */
+ from{transform:translate(calc(50vw - min(129px, 24vw - 7px) + 8px),min(12vh,14vw)) rotate(8deg)}
+ to{transform:translate(0,0) rotate(0deg)}
 }
 @keyframes tap{45%{transform:scale(.72)}}
 @keyframes ripple{from{transform:translate(-50%,-50%) scale(.1)}to{transform:translate(-50%,-50%);opacity:0}}
