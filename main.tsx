@@ -66,27 +66,37 @@ function Confetti(){
 }
 const icons=['shield','plane','bag','house','book','star'] as const
 function PayoffNotification({onOpen}:{onOpen:()=>void}){
- const [opening,setOpening]=useState(false)
+ const [phase,setPhase]=useState<'waiting'|'moving'|'hover'|'pressed'|'opening'>('waiting')
  useEffect(()=>{
-  if(!opening)return
-  const timer=window.setTimeout(onOpen,matchMedia('(prefers-reduced-motion: reduce)').matches?0:340)
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+  const next={
+   waiting:()=>setPhase(reduced?'pressed':'moving'),
+   moving:()=>setPhase('hover'),
+   hover:()=>setPhase('pressed'),
+   pressed:()=>setPhase('opening'),
+   opening:onOpen
+  }
+  const delay={waiting:2000,moving:620,hover:280,pressed:260,opening:reduced?0:340}
+  const timer=window.setTimeout(next[phase],delay[phase])
   return ()=>window.clearTimeout(timer)
- },[opening,onOpen])
- return <div className={'lockscreen'+(opening?' opening':'')}>
+ },[phase,onOpen])
+ return <div className={'lockscreen '+phase}>
   <div className="clock" aria-hidden="true">
    <Icon name="lock"/>
    <span>Friday, January 1</span>
    <strong>9:41</strong>
   </div>
-  <button className="notification" onClick={()=>setOpening(true)}>
+  <button className="notification" onClick={()=>setPhase('pressed')}>
    <span className="app-icon" aria-hidden="true">affirm</span>
    <span className="notice-copy">
     <span className="sender">Affirm <span>now</span></span>
     <strong>Congrats on paying off your loan!</strong>
     <span>We received your final $150 payment. Your MacBook Pro is paid in full.</span>
    </span>
+   {phase!=='waiting'&&<span className="demo-pointer" aria-hidden="true">
+    <svg viewBox="0 0 32 40"><path d="M2 2L28 22 17 23 23 35 16 38 10 25 2 33Z" fill="#16152a" stroke="white" strokeWidth="2.5" strokeLinejoin="round"/></svg>
+   </span>}
   </button>
-  <span className="hint">Tap the notification to open</span>
   <div className="disclaimer">Independent Affirm concept · Simulation only</div>
  </div>
 }
